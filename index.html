@@ -87,6 +87,10 @@
   table.comp tr.grupo td { font-weight: 600; }
   table.comp tr.sub td { font-size: .82rem; color: var(--suave); padding-top: 3px; padding-bottom: 3px; border-bottom: 0; }
   table.comp tr.sub td:first-child { padding-left: 16px; }
+  table.comp tr.beneficio td { background: var(--destaque-claro); color: var(--destaque); font-size: .84rem; border-bottom: 0; padding-top: 6px; padding-bottom: 6px; }
+  table.comp tr.beneficio td:first-child { padding-left: 12px; border-left: 3px solid var(--destaque); border-radius: 6px 0 0 6px; }
+  table.comp tr.beneficio td:last-child { font-weight: 700; border-radius: 0 6px 6px 0; }
+  .selo-benef { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 999px; background: var(--destaque); color: var(--card); font-size: .68rem; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; }
   .caixa.ok-caixa { background: var(--destaque-claro); color: var(--destaque); }
   .chave { display: flex; align-items: center; gap: 10px; font-weight: 400; font-size: .88rem; margin: 10px 0 8px; cursor: pointer; user-select: none; }
   .chave input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -849,12 +853,12 @@ function atualizarSimples() {
           : `<tr class="sub"><td>${d.local} no DAS · ${p2(pIbsDas)}</td><td></td><td>${brl(valor * pIbsDas / 100)}</td></tr>`}
         <tr class="sub"><td>Demais (${outros.map(([k]) => k).join(', ')}) · ${p2(outros.reduce((s2, [, v]) => s2 + v, 0))}</td><td></td><td>${brl(dasSemCbsIbs)}</td></tr>
         <tr class="grupo"><td>Reforma · CBS/IBS dentro do DAS</td><td>${p2(c(dentro))}</td><td>${brl(dentro)}</td></tr>
-        <tr class="sub"><td>Cliente pode creditar só o que foi pago de CBS/IBS no DAS</td><td></td><td>${brl(creditoDentro)}</td></tr>
+        <tr class="beneficio"><td><span class="selo-benef">✓ Benefício</span>Cliente pode creditar só o que foi pago de CBS/IBS no DAS</td><td></td><td>${brl(creditoDentro)}</td></tr>
         <tr class="grupo"><td>Reforma · CBS/IBS por fora (regime regular)</td><td>${p2(c(fora))}</td><td>${brl(fora)}</td></tr>
         <tr class="sub"><td>DAS sem PIS/Cofins e ${d.local}</td><td></td><td>${brl(dasSemCbsIbs)}</td></tr>
         <tr class="sub"><td>CBS + IBS plenos${classe.reducao.some((x) => x > 0) ? ' com a redução da classificação' : ''}</td><td></td><td>${brl(plena.total)}</td></tr>
         ${creditoCompras ? `<tr class="sub"><td>− crédito das compras (${pct(compras)} do preço × ${pct(rp.cbs + rp.ibs)})</td><td></td><td>−${brl(Math.min(creditoCompras, plena.total))}</td></tr>` : ''}
-        <tr class="sub"><td>Cliente pode creditar a CBS/IBS cheia</td><td></td><td>${brl(plena.total)}</td></tr>
+        <tr class="beneficio"><td><span class="selo-benef">✓ Benefício</span>Cliente pode creditar a CBS/IBS cheia</td><td></td><td>${brl(plena.total)}</td></tr>
       </tbody>
     </table>
     <div class="caixa ${menor === 'fora' ? 'ok-caixa' : 'aviso'}">${menor === null ? 'As duas opções dão a mesma carga.' : menor === 'dentro'
